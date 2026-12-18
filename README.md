@@ -41,4 +41,21 @@ npm run build
 - [内置阅读材料与判分](src/services/readingService.js)、[语音接口与参考评分](src/services/speechService.js)、[本地学习记录](src/services/userService.js)分别维护在对应服务中。
 - 仓库保留[旧版使用说明](使用说明.md)。旧文档的启动端口、AI 和离线能力以本页为准。
 
-问题可以在 [GitHub Issues](https://github.com/shengdabai/English-Learning-App/issues) 中反馈。当前版本未附许可证正文，`package.json` 也没有许可证字段。
+问题可以在 [GitHub Issues](https://github.com/shengdabai/English-Learning-App/issues) 中反馈。
+
+## 目录结构
+
+```text
+.
+├── index.html         # Vite 页面入口
+├── vite.config.js     # Vite 构建配置
+├── package.json       # 脚本与依赖配置
+├── src/               # React 源码（App.js、pages/、services/、components/）
+├── tests/             # 阅读判分与依赖安全测试
+├── 使用说明.md        # 历史使用说明（以本 README 为准）
+└── LICENSE            # MIT 开源许可证
+```
+
+## 许可证
+
+本项目采用 [MIT License](LICENSE) 开源。
