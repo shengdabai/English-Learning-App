@@ -1,0 +1,17 @@
+{
+  "name": "English Practice Studio",
+  "short_name": "English Studio",
+  "description": "100% 浏览器原生英语阅读、Web Speech 跟读与结构化情景对话练习工作台，零 API 费用、本地隐私存储。",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#1565c0",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

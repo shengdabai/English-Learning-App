@@ -2,117 +2,119 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#1565c0" />
+    <title>English Practice Studio — 浏览器原生英语阅读与口语跟读练习工作台</title>
     <meta
       name="description"
-      content="AI驱动的英语学习应用，通过沉浸式学习体验快速掌握英语"
+      content="100% 浏览器原生英语练习工作台：内置 A1/B1/C1 分级阅读理解、Web Speech API 朗读与跟读参考评分、结构化情景对话与本地 JSON 备份，零 API 费用、免注册即用。"
     />
-    <link rel="apple-touch-icon" href="/logo192.png" />
+    <meta
+      name="keywords"
+      content="英语学习, 英语阅读理解, 口语跟读, Web Speech API, 情景对话练习, 本地隐私英语工具, English Practice Studio"
+    />
+    <meta name="author" content="English Practice Studio" />
+
+    <link rel="canonical" href="https://shengdabai.github.io/English-Learning-App/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-
-    <!-- Material Icons -->
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-
-    <title>English Learning - AI英语学习助手</title>
-
-    <!-- SEO Meta Tags -->
-    <meta name="keywords" content="英语学习, AI学习, 口语练习, 阅读理解, 语言学习, 教育科技" />
-    <meta name="author" content="English Learning App" />
-    <meta property="og:title" content="English Learning - AI英语学习助手" />
-    <meta property="og:description" content="AI驱动的英语学习应用，通过沉浸式学习体验快速掌握英语" />
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="" />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:site_name" content="English Practice Studio" />
+    <meta property="og:title" content="English Practice Studio — 浏览器原生英语阅读与口语跟读练习工作台" />
+    <meta
+      property="og:description"
+      content="零 API 费用、100% 本地隐私存储的浏览器原生英语练习工具：分级阅读测验、Web Speech 跟读评分与结构化情景对话。"
+    />
+    <meta property="og:url" content="https://shengdabai.github.io/English-Learning-App/" />
+    <meta property="og:image" content="https://shengdabai.github.io/English-Learning-App/og-card.svg" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="English Learning - AI英语学习助手" />
-    <meta name="twitter:description" content="AI驱动的英语学习应用，通过沉浸式学习体验快速掌握英语" />
-    <meta name="twitter:image" content="/og-image.png" />
+    <meta name="twitter:title" content="English Practice Studio — 浏览器原生英语练习工作台" />
+    <meta
+      name="twitter:description"
+      content="100% 浏览器原生英语阅读、Web Speech 跟读参考评分与结构化情景对话，无需注册或外部 API Key。"
+    />
+    <meta name="twitter:image" content="https://shengdabai.github.io/English-Learning-App/og-card.svg" />
 
-    <!-- Progressive Web App -->
-    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <!-- PWA Meta -->
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="English Learning" />
+    <meta name="apple-mobile-web-app-title" content="English Studio" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "English Practice Studio",
+            "url": "https://shengdabai.github.io/English-Learning-App/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web Browser",
+            "inLanguage": ["zh-CN", "en"],
+            "description": "100% browser-native English reading comprehension, Web Speech shadowing, and structured dialogue practice workbench with local browser storage and zero external API fees.",
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Free Open Core",
+                "price": "0",
+                "priceCurrency": "USD"
+              },
+              {
+                "@type": "Offer",
+                "name": "English Practice Pro Pure-Digital Companion Pack",
+                "url": "https://zturnsgo.com/pricing?pack=english-practice-pro&utm_source=english-learning-app"
+              }
+            ],
+            "publisher": {
+              "@type": "Organization",
+              "name": "ZTurnsGo",
+              "url": "https://zturnsgo.com",
+              "email": "tony@zturnsgo.com"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "使用 English Practice Studio 需要注册账号或外部大模型 API Key 吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "不需要。本工作台 100% 在浏览器本地运行，不调用外部大模型 API，免注册即可直接使用阅读理解、口语跟读和情景剧本对话。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "口语跟读评分的原理是什么？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "口语跟读使用浏览器原生 Web Speech API 进行朗读示范和语音转写，综合词面重合度、词序、完整度与语速（WPM）给出参考分，并非声学音素级发音诊断。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "我的学习记录和收藏词汇保存在哪里？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "全部学习记录、阅读历史、收藏词汇与偏好设置仅保存在您当前浏览器的 localStorage 中，不上传至任何服务器，并可在设置页随时导出或校验导入完整 JSON 备份。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
 
     <style>
-      /* Loading screen */
-      #loading-screen {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        z-index: 9999;
-        color: white;
-        font-family: 'Roboto', sans-serif;
+      [hidden] {
+        display: none !important;
       }
 
-      #loading-screen h1 {
-        font-size: 2.5rem;
-        margin-bottom: 1rem;
-        animation: fadeIn 1s ease-in;
-      }
-
-      #loading-screen .loading-dots {
-        display: flex;
-        gap: 0.5rem;
-        margin-top: 2rem;
-      }
-
-      #loading-screen .dot {
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background-color: white;
-        animation: bounce 1.4s infinite ease-in-out both;
-      }
-
-      #loading-screen .dot:nth-child(1) { animation-delay: -0.32s; }
-      #loading-screen .dot:nth-child(2) { animation-delay: -0.16s; }
-
-      @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-
-      @keyframes bounce {
-        0%, 80%, 100% { transform: scale(0); }
-        40% { transform: scale(1.0); }
-      }
-
-      @keyframes spin {
-        to { transform: rotate(360deg); }
-      }
-
-      .loading-spinner {
-        width: 40px;
-        height: 40px;
-        border: 3px solid rgba(255, 255, 255, 0.3);
-        border-top-color: white;
-        border-radius: 50%;
-        animation: spin 1s linear infinite;
-        margin: 2rem auto;
-      }
-
-      /* Hide loading screen when app loads */
-      .loaded #loading-screen {
-        display: none;
-      }
-
-      /* Base styles */
       * {
         margin: 0;
         padding: 0;
@@ -120,40 +122,60 @@
       }
 
       body {
-        font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica', 'Arial', sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
-        background-color: #fafafa;
-        color: #333;
+        background-color: #f5f7fa;
+        color: #1f2937;
         line-height: 1.6;
       }
 
-      /* Responsive typography */
-      @media (max-width: 768px) {
-        #loading-screen h1 {
-          font-size: 2rem;
+      #loading-screen {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        z-index: 9999;
+        color: #ffffff;
+        padding: 1.5rem;
+        text-align: center;
+      }
+
+      #loading-screen .loading-title {
+        font-size: clamp(1.5rem, 4vw, 2.25rem);
+        font-weight: 700;
+        line-height: 1.35;
+      }
+
+      #loading-screen p {
+        font-size: 1rem;
+        opacity: 0.92;
+      }
+
+      .loading-spinner {
+        width: 36px;
+        height: 36px;
+        border: 3px solid rgba(255, 255, 255, 0.35);
+        border-top-color: #ffffff;
+        border-radius: 50%;
+        animation: bootSpin 1s linear infinite;
+      }
+
+      .loaded #loading-screen {
+        display: none;
+      }
+
+      @keyframes bootSpin {
+        to {
+          transform: rotate(360deg);
         }
       }
 
-      /* Dark mode support */
-      @media (prefers-color-scheme: dark) {
-        body {
-          background-color: #121212;
-          color: #ffffff;
-        }
-      }
-
-      /* High contrast mode */
-      @media (prefers-contrast: high) {
-        #loading-screen {
-          background: #000;
-          color: #fff;
-        }
-      }
-
-      /* Reduced motion */
       @media (prefers-reduced-motion: reduce) {
-        #loading-screen .loading-dots,
         .loading-spinner {
           animation: none;
         }
@@ -162,115 +184,43 @@
   </head>
   <body>
     <noscript>
-      <div style="
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: #f5f5f5;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-family: 'Roboto', sans-serif;
-        color: #333;
-        text-align: center;
-        padding: 2rem;
-      ">
+      <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; text-align: center; background: #f5f7fa; color: #1f2937;">
         <div>
-          <h2>需要启用 JavaScript</h2>
-          <p>English Learning 应用需要 JavaScript 才能正常运行。</p>
-          <p>请在浏览器设置中启用 JavaScript 后刷新页面。</p>
+          <h2 style="margin-bottom: 0.75rem;">需要启用 JavaScript</h2>
+          <p>English Practice Studio 需要在浏览器中启用 JavaScript 才能加载交互练习界面。</p>
         </div>
       </div>
     </noscript>
 
-    <!-- Loading Screen -->
-    <div id="loading-screen">
-      <h1>📚 English Learning</h1>
-      <p>AI 驱动的英语学习助手</p>
-      <div class="loading-spinner"></div>
-      <div class="loading-dots">
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-      </div>
+    <div id="loading-screen" role="status" aria-live="polite" aria-busy="true">
+      <p class="loading-title">English Practice Studio</p>
+      <p>正在初始化浏览器原生英语练习工作台...</p>
+      <div class="loading-spinner" aria-hidden="true"></div>
     </div>
 
     <div id="root"></div>
 
     <script>
-      // Remove loading screen when app loads
-      window.addEventListener('load', function() {
-        setTimeout(function() {
-          document.body.classList.add('loaded');
-        }, 500);
-      });
-
-      // Error handling for loading failures
-      window.addEventListener('error', function(e) {
-        console.error('Application loading error:', e);
+      window.addEventListener('error', function () {
         const loadingScreen = document.getElementById('loading-screen');
-        if (loadingScreen) {
-          loadingScreen.innerHTML = `
-            <h1>⚠️ 加载失败</h1>
-            <p>应用加载时出现错误</p>
-            <button onclick="window.location.reload()" style="
-              background: white;
-              color: #667eea;
-              border: none;
-              padding: 12px 24px;
-              border-radius: 6px;
-              font-size: 16px;
-              cursor: pointer;
-              margin-top: 20px;
-            ">重试</button>
-          `;
-        }
+        if (!loadingScreen || document.body.classList.contains('loaded')) return;
+        loadingScreen.setAttribute('aria-busy', 'false');
+        const heading = document.createElement('p');
+        heading.className = 'loading-title';
+        heading.textContent = '页面初始化失败';
+        const message = document.createElement('p');
+        message.textContent = '加载脚本时发生异常，请刷新重试。';
+        const retryBtn = document.createElement('button');
+        retryBtn.type = 'button';
+        retryBtn.textContent = '重新加载';
+        retryBtn.style.cssText =
+          'background:#ffffff;color:#1565c0;border:none;padding:10px 22px;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer;';
+        retryBtn.addEventListener('click', function () {
+          window.location.reload();
+        });
+        loadingScreen.replaceChildren(heading, message, retryBtn);
       });
-
-      // Service Worker registration for PWA
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function() {
-          navigator.serviceWorker.register('/sw.js')
-            .then(function(registration) {
-              console.log('SW registered: ', registration);
-            })
-            .catch(function(registrationError) {
-              console.log('SW registration failed: ', registrationError);
-            });
-        });
-      }
-
-      // Performance monitoring
-      if ('performance' in window) {
-        window.addEventListener('load', function() {
-          setTimeout(function() {
-            var perfData = window.performance.timing;
-            var pageLoadTime = perfData.loadEventEnd - perfData.navigationStart;
-            console.log('Page load time:', pageLoadTime + 'ms');
-          }, 0);
-        });
-      }
-
-      // Detect browser capabilities
-      const capabilities = {
-        speechRecognition: 'SpeechRecognition' in window || 'webkitSpeechRecognition' in window,
-        speechSynthesis: 'speechSynthesis' in window,
-        webAssembly: 'WebAssembly' in window,
-        localStorage: 'localStorage' in window,
-        serviceWorker: 'serviceWorker' in navigator
-      };
-
-      console.log('Browser capabilities:', capabilities);
-
-      // Store capabilities for later use
-      try {
-        localStorage.setItem('browserCapabilities', JSON.stringify(capabilities));
-      } catch (e) {
-        console.warn('Could not store browser capabilities:', e);
-      }
     </script>
-      <script type="module" src="/src/index.js"></script>
+    <script type="module" src="/src/index.jsx"></script>
   </body>
 </html>
