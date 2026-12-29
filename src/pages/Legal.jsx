@@ -164,7 +164,12 @@ const Legal = ({ activeSection = 'privacy' }) => {
               >
                 查看进阶扩展包详情
               </Button>
-              <Button variant="outlined" href="mailto:tony@zturnsgo.com" startIcon={<MailOutline />}>
+              <Button
+                variant="outlined"
+                href="mailto:tony@zturnsgo.com"
+                startIcon={<MailOutline />}
+                sx={{ textTransform: 'none' }}
+              >
                 联系 tony@zturnsgo.com
               </Button>
             </Stack>

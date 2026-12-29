@@ -436,14 +436,14 @@ const Progress = ({ userProfile }) => {
               </Card>
             </Grid>
 
-            <Grid item xs={12} md={7}>
+            <Grid item xs={12} md={7} sx={{ minWidth: 0 }}>
               <Card>
-                <CardContent>
+                <CardContent sx={{ minWidth: 0 }}>
                   <Typography variant="h6" component="h2" gutterBottom>
                     分模块真实统计
                   </Typography>
-                  <TableContainer>
-                    <Table size="small">
+                  <TableContainer sx={{ width: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+                    <Table size="small" sx={{ minWidth: 480, '& th, & td': { whiteSpace: 'nowrap' } }}>
                       <TableHead>
                         <TableRow>
                           <TableCell>模块</TableCell>
@@ -566,8 +566,8 @@ const Progress = ({ userProfile }) => {
               sx={{ mb: 2 }}
             />
 
-            <TableContainer>
-              <Table size="small">
+            <TableContainer sx={{ width: '100%', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+              <Table size="small" sx={{ minWidth: 480, '& th, & td': { whiteSpace: 'nowrap' } }}>
                 <TableHead>
                   <TableRow>
                     <TableCell>日期</TableCell>
@@ -621,7 +621,18 @@ const Progress = ({ userProfile }) => {
                 setPage(0);
               }}
               rowsPerPageOptions={[5, 10, 25]}
-              labelRowsPerPage="每页条数"
+              labelRowsPerPage="每页"
+              sx={{
+                '& .MuiTablePagination-toolbar': {
+                  flexWrap: 'wrap',
+                  justifyContent: 'flex-end',
+                  gap: 0.5,
+                  px: { xs: 0.5, sm: 2 },
+                },
+                '& .MuiTablePagination-spacer': {
+                  display: { xs: 'none', sm: 'block' },
+                },
+              }}
             />
           </CardContent>
         </Card>

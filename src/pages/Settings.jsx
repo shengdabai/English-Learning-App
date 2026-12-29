@@ -47,6 +47,7 @@ import {
   validateImportBackup,
   applyValidatedBackup,
   cancelLearningSession,
+  clearAppLocalStorage,
 } from '../services/userService';
 import {
   getAvailableVoices,
@@ -218,16 +219,12 @@ const Settings = ({ userProfile, updateUserProfile }) => {
   const handleConfirmClearAll = () => {
     cancelSpeechSynthesis();
     cancelLearningSession();
-    try {
-      localStorage.clear();
-    } catch {
-      // Ignore storage errors if restricted.
-    }
+    clearAppLocalStorage();
     const fresh = createDefaultProfile();
     setPreferences(fresh.preferences);
     updateUserProfile(fresh);
     setShowClearDialog(false);
-    flashStatus('success', '已清空当前站点全部本地数据并初始化全新档案。');
+    flashStatus('success', '已清空本应用的全部本地学习数据并初始化全新档案（不影响同域名其他应用数据）。');
   };
 
   const selectedVoiceValue = availableVoices.some((v) => v.voiceURI === preferences.voiceURI)
@@ -615,7 +612,7 @@ const Settings = ({ userProfile, updateUserProfile }) => {
         <DialogTitle id="clear-data-dialog-title">确认清除全部本地学习数据？</DialogTitle>
         <DialogContent>
           <Typography id="clear-data-dialog-desc" variant="body2" color="text.secondary">
-            此操作将永久删除当前域名下的学习档案、会话统计、阅读历史、测验草稿与生词本，且无法撤销。建议先点击「导出完整备份」留存副本。
+            此操作将永久删除本应用的本地学习档案、会话统计、阅读历史、测验草稿与生词本（不会影响同域名下其他应用的数据），且无法撤销。建议先点击「导出完整备份」留存副本。
           </Typography>
         </DialogContent>
         <DialogActions>

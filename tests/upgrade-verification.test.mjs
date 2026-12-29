@@ -34,8 +34,12 @@ import {
   buildBackupPayload,
   validateImportBackup,
   applyValidatedBackup,
+  clearAppLocalStorage,
+  USER_PROFILE_KEY,
+  LEARNING_SESSION_KEY,
   READING_HISTORY_KEY,
   BOOKMARKED_WORDS_KEY,
+  QUIZ_DRAFT_PREFIX,
 } from '../src/services/userService.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -46,6 +50,10 @@ function withMockLocalStorage(fn) {
   const store = new Map();
   const prev = globalThis.localStorage;
   globalThis.localStorage = {
+    get length() {
+      return store.size;
+    },
+    key: (index) => Array.from(store.keys())[index] ?? null,
     getItem: (key) => (store.has(key) ? store.get(key) : null),
     setItem: (key, val) => store.set(key, String(val)),
     removeItem: (key) => store.delete(key),
@@ -262,6 +270,63 @@ test('Speaking & Conversation sessions record >= 1 min, unlock first_step, and c
   );
 });
 
+test('clearAppLocalStorage removes only app-owned keys and preserves unrelated same-origin keys', () => {
+  withMockLocalStorage(() => {
+    localStorage.setItem(USER_PROFILE_KEY, JSON.stringify(createDefaultProfile()));
+    localStorage.setItem(LEARNING_SESSION_KEY, JSON.stringify({ id: 1, type: 'reading' }));
+    localStorage.setItem(READING_HISTORY_KEY, JSON.stringify([{ title: 'A' }]));
+    localStorage.setItem(BOOKMARKED_WORDS_KEY, JSON.stringify(['resilience']));
+    localStorage.setItem(`${QUIZ_DRAFT_PREFIX}beginner_001`, JSON.stringify({ quizStep: 1 }));
+    localStorage.setItem(`${QUIZ_DRAFT_PREFIX}advanced_002`, JSON.stringify({ quizStep: 2 }));
+    localStorage.setItem('other_app_state', JSON.stringify({ keep: true }));
+    localStorage.setItem('another_repo_theme', 'dark');
+
+    const removed = clearAppLocalStorage();
+    assert.equal(removed.length, 6);
+    assert.equal(localStorage.getItem(USER_PROFILE_KEY), null);
+    assert.equal(localStorage.getItem(LEARNING_SESSION_KEY), null);
+    assert.equal(localStorage.getItem(READING_HISTORY_KEY), null);
+    assert.equal(localStorage.getItem(BOOKMARKED_WORDS_KEY), null);
+    assert.equal(localStorage.getItem(`${QUIZ_DRAFT_PREFIX}beginner_001`), null);
+    assert.equal(localStorage.getItem(`${QUIZ_DRAFT_PREFIX}advanced_002`), null);
+
+    // Unrelated same-origin keys must remain untouched
+    assert.equal(localStorage.getItem('other_app_state'), JSON.stringify({ keep: true }));
+    assert.equal(localStorage.getItem('another_repo_theme'), 'dark');
+  });
+});
+
+test('import validation rejects object-typed ids and preserves valid primitive ids', () => {
+  const payload = JSON.stringify({
+    profile: {
+      level: 'intermediate',
+      dailyGoal: 30,
+      totalMinutes: 10,
+      streak: 1,
+      sessions: [
+        { id: { nested: 'object-id' }, type: 'reading', startTime: '2026-12-29T00:00:00.000Z', duration: 5, score: 80, completed: true },
+        { id: 'session-ok-2', type: 'speaking', startTime: '2026-12-29T01:00:00.000Z', duration: 5, score: 90, completed: true },
+        { id: 42, type: 'conversation', startTime: '2026-12-29T02:00:00.000Z', duration: 5, score: 75, completed: true },
+      ],
+      achievements: [],
+    },
+    readingHistory: [
+      { id: { evil: true }, title: 'Passage A', status: 'completed', score: 88 },
+      { id: '   ', title: 'Passage B', status: 'completed', score: 77 },
+      { id: 'hist-valid', title: 'Passage C', status: 'completed', score: 92 },
+    ],
+  });
+
+  const validated = validateImportBackup(payload, payload.length);
+  assert.equal(validated.ok, true);
+  assert.equal(typeof validated.data.profile.sessions[0].id, 'number');
+  assert.equal(validated.data.profile.sessions[1].id, 'session-ok-2');
+  assert.equal(validated.data.profile.sessions[2].id, 42);
+  assert.equal(typeof validated.data.readingHistory[0].id, 'number');
+  assert.equal(typeof validated.data.readingHistory[1].id, 'number');
+  assert.equal(validated.data.readingHistory[2].id, 'hist-valid');
+});
+
 test('Static safety, honest positioning, and GEO/CI deliverables hold across repo', () => {
   const walk = (dir) => {
     const out = [];
@@ -301,6 +366,7 @@ test('Static safety, honest positioning, and GEO/CI deliverables hold across rep
     if (file.includes(`${path.sep}src${path.sep}`)) {
       assert.equal(/window\.confirm\s*\(/.test(content), false, `window.confirm in ${file}`);
       assert.equal(/window\.location\.href\s*=/.test(content), false, `window.location.href in ${file}`);
+      assert.equal(/localStorage\.clear\s*\(/.test(content), false, `localStorage.clear() in ${file}`);
       assert.equal(/label="85%"/.test(content), false, `Hardcoded 85% in ${file}`);
     }
   }

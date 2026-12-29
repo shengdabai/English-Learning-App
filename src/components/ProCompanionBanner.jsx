@@ -140,6 +140,7 @@ const ProCompanionBanner = ({ compact = false }) => {
                   variant="outlined"
                   href="mailto:tony@zturnsgo.com"
                   startIcon={<MailOutline />}
+                  sx={{ textTransform: 'none' }}
                 >
                   咨询 tony@zturnsgo.com
                 </Button>

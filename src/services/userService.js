@@ -6,6 +6,7 @@ export const USER_PROFILE_KEY = 'english_learning_user_profile';
 export const LEARNING_SESSION_KEY = 'english_learning_session';
 export const READING_HISTORY_KEY = 'reading_history';
 export const BOOKMARKED_WORDS_KEY = 'bookmarked_words';
+export const QUIZ_DRAFT_PREFIX = 'reading_quiz_draft_';
 export const MAX_IMPORT_BYTES = 2 * 1024 * 1024; // 2 MB
 
 export const VALID_LEVELS = ['beginner', 'intermediate', 'advanced'];
@@ -115,6 +116,17 @@ const clampNumber = (value, min, max, fallback) => {
   return Math.min(max, Math.max(min, num));
 };
 
+const sanitizeEntityId = (rawId, fallback) => {
+  if (typeof rawId === 'string') {
+    const trimmed = rawId.trim();
+    if (trimmed.length > 0) return trimmed.slice(0, 128);
+  }
+  if (typeof rawId === 'number' && Number.isFinite(rawId)) {
+    return rawId;
+  }
+  return fallback;
+};
+
 /**
  * 规范化偏好对象（永不允许出现空键名 preferences[""]）
  */
@@ -185,8 +197,8 @@ export const normalizeUserProfile = (rawProfile) => {
   const sessions = Array.isArray(safe.sessions)
     ? safe.sessions
         .filter((s) => s && typeof s === 'object' && VALID_MODULE_TYPES.includes(s.type))
-        .map((s) => ({
-          id: s.id ?? Date.now(),
+        .map((s, idx) => ({
+          id: sanitizeEntityId(s.id, Date.now() + idx),
           type: s.type,
           startTime:
             typeof s.startTime === 'string' && !Number.isNaN(Date.parse(s.startTime))
@@ -675,8 +687,8 @@ export const validateImportBackup = (rawText, byteSize) => {
     ? sanitized.readingHistory
         .filter((item) => item && typeof item === 'object' && typeof item.title === 'string')
         .slice(0, 100)
-        .map((item) => ({
-          id: item.id ?? Date.now(),
+        .map((item, idx) => ({
+          id: sanitizeEntityId(item.id, Date.now() + idx),
           materialId: typeof item.materialId === 'string' ? item.materialId : '',
           title: item.title.slice(0, 200),
           level: typeof item.level === 'string' ? item.level.slice(0, 32) : '',
@@ -740,4 +752,51 @@ export const applyValidatedBackup = (validatedData) => {
   }
 
   return normalizedProfile;
+};
+
+/**
+ * 精准清除本应用自有 localStorage 键，绝不误伤同源下其他应用的数据
+ * @returns {Array<string>} 实际删除的键列表
+ */
+export const clearAppLocalStorage = () => {
+  if (typeof localStorage === 'undefined') return [];
+
+  const keysToDelete = new Set([
+    USER_PROFILE_KEY,
+    LEARNING_SESSION_KEY,
+    READING_HISTORY_KEY,
+    BOOKMARKED_WORDS_KEY,
+  ]);
+
+  try {
+    if (typeof localStorage.length === 'number' && typeof localStorage.key === 'function') {
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const key = localStorage.key(i);
+        if (typeof key === 'string' && key.startsWith(QUIZ_DRAFT_PREFIX)) {
+          keysToDelete.add(key);
+        }
+      }
+    } else {
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith(QUIZ_DRAFT_PREFIX)) {
+          keysToDelete.add(key);
+        }
+      }
+    }
+  } catch {
+    // Fallback to known static keys when enumeration is restricted.
+  }
+
+  const removed = [];
+  for (const key of keysToDelete) {
+    try {
+      if (localStorage.getItem(key) !== null) {
+        localStorage.removeItem(key);
+        removed.push(key);
+      }
+    } catch {
+      // Ignore individual key removal errors.
+    }
+  }
+  return removed;
 };
