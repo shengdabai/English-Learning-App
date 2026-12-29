@@ -1,0 +1,18 @@
+# English Practice Studio
+
+> 100% browser-native English reading, Web Speech shadowing, and structured dialogue practice workbench. Zero API fees, zero external LLM calls, zero server-side telemetry, and 100% local browser storage.
+
+## Product Scope & Honest Boundaries
+- **Reading Comprehension (`/reading`)**: Built-in graded English passages across Beginner (A1), Intermediate (B1), and Advanced (C1) levels with clickable word glossary inspection, bookmark persistence, browser speech synthesis playback, auto-saved quiz drafts, and passage-grounded comprehension quizzes.
+- **Speaking & Shadowing (`/speaking`)**: Uses the browser's native Web Speech API (`speechSynthesis` for model playback and `SpeechRecognition` for live transcription). Scores are transparent reference metrics computed from transcript word overlap, word order, completeness, and speaking rate (WPM) — not acoustic phoneme-level scoring. Includes a keyboard transcript check fallback when microphone access is unavailable or denied.
+- **Structured Dialogue Drills (`/conversation`)**: Five practical scenarios (Restaurant, Airport, Job Interview, Doctor Visit, Hotel Check-in) powered by deterministic local turn-by-turn scripts and vocabulary prompts. Supports both keyboard (with full CJK IME safety) and browser voice input. Does not call external language models.
+- **Progress Analytics (`/progress`)**: Real per-module averages, 7-day study trend chart, searchable and paginated session/reading history, and verifiable achievement badges stored locally.
+- **Preferences & Validated Backups (`/settings`)**: Synced learning level, daily minute target, voice speed, standard Web Speech `voiceURI` selection, and schema-validated JSON export/import (<= 2 MB limit, prototype-pollution protection, includes profile, preferences, reading history, and bookmarked words).
+- **Legal & Compliance (`/privacy`, `/terms`, `/refund`)**: Local-first privacy notice, usage terms, and pure-digital refund terms.
+
+## Free Open Core vs Commercial Companion Pack
+- **Free Core**: All built-in reading passages (A1/B1/C1), shadowing drills, 5 scripted conversation scenarios, local progress charts, and JSON backups are free and open-source (MIT License).
+- **Waffo Pure-Digital Companion Pack**: Optional commercial expansion pack with curated domain passages, shadowing scripts, and printable review worksheets.
+  - Pricing & Details: https://zturnsgo.com/pricing?pack=english-practice-pro&utm_source=english-learning-app
+  - Website: https://zturnsgo.com
+  - Support & Refund Contact: tony@zturnsgo.com
